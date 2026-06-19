@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.backends.legacy:build"
+
+[project]
+name = "mcp-tools"
+version = "0.1.0"
+description = "Colección de herramientas reutilizables para MCP Servers — github.com/patohed/tools"
+requires-python = ">=3.11"
+
+# Sin dependencias base — instalar solo la categoría que necesites
+dependencies = []
+
+[project.optional-dependencies]
+# pip install "mcp-tools[pdf] @ git+https://github.com/patohed/tools"
+pdf = ["pdfplumber>=0.11"]
+web = []
+all = ["mcp-tools[pdf]"]
+
+[project.urls]
+Repository = "https://github.com/patohed/tools"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["mcp_tools*"]
